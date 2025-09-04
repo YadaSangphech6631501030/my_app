@@ -9,26 +9,30 @@ class Counter extends StatefulWidget {
 
 class _CounterState extends State<Counter> {
   //state variable
-  String message = 'Hello';
+  int count = 0;
+  //methods
+  void update(){
+     // debugPrint(message)
+          setState(() {
+            count++;
+          });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Counter'),),
-      body: Text(message),
+      appBar: AppBar(title: Text('Counter', style: TextStyle(color: Colors.white),), backgroundColor: Colors.blue,),
+      body: Center(
+        child: Text(
+          'Count = $count', 
+          style: TextStyle(fontSize: 26, color: Colors.lightBlue),
+      ),
+      ),
       floatingActionButton: FloatingActionButton(
-        onPressed: (){
-          // debugPrint(message)
-          setState(() {
-            if (message == 'Hello'){
-              message = 'Hi';
-            }else{
-              message = 'Hello';
-            }
-          
-          });
-        }, 
-        child: Text('Click'),),
+        onPressed: update, 
+        backgroundColor: Colors.blue,
+        child: Text('Click', style: TextStyle(color: Colors.white),),
+        ),
      );
   }
 }
