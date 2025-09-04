@@ -10,23 +10,34 @@ class InputDemo extends StatefulWidget {
 class _InputDemoState extends State<InputDemo> {
   String message = '';
   TextEditingController tcName = TextEditingController();
-  void updateMessage(){
-   setState(() {
-     message = tcName.text;
-   });
+
+  void updatemessage(){
+    setState(() {
+      message = tcName.text;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Input Demo'),),
+      appBar: AppBar(title: Text('Input Demo')),
       body: Column(
         children: [
-          TextField(controller: tcName,), 
-          ElevatedButton(onPressed: updateMessage, child: Text('OK')),
-          Text(message),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: TextField(controller: tcName,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              labelText: 'Input your name',
+              suffixIcon: IconButton(onPressed: tcName.clear
+              , icon: Icon(Icons.clear))
+            ),),
+          ),
+          ElevatedButton(onPressed: updatemessage, child: Text('OK')),
+          SizedBox(height: 16,),
+          Text(message)
         ],
-      ),
+        ),
     );
   }
 }
