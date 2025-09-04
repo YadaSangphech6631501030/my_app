@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import './week01/basic.dart';
+import 'package:my_app/week01/counter.dart';
+
 void main(){
   runApp(MaterialApp(home: 
-    Basic()
+    Counter()
     ));
 }
