@@ -13,15 +13,12 @@ class _SingleChildDemoState extends State<SingleChildDemo> {
     return Scaffold(
       // appBar: AppBar(title: Text('My app')),
       body: SafeArea(
-        child: Container(
-          margin:  EdgeInsets.all(16),
-          padding:  EdgeInsets.all(16),
-          color: Colors.amber, 
-          width: 150,
-          height: 50,
-          alignment: Alignment.center,
+        // Align is (x,y) -1 <=x<=1, -1<=y<=1 and (0,0) is at the parent's center
+         child: Align(
+          alignment: Alignment(0.75, -1),
           child: Text('Single child'),
-        ),
+        )
+
       ),
     );
   }
