@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/week05/multi_child_demo.dart';
+import 'package:my_app/week05/design1_demo.dart';
+
 
 void main(){
   runApp(MaterialApp(home: 
-   MultiChildDemo()
+  Design1Demo()
     ));
 }
