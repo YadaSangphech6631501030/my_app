@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/week05/design2_demo.dart';
+import 'package:my_app/week05/random_demo.dart';
 
 
 void main(){
   runApp(MaterialApp(home: 
-  Design2Demo()
+  RandomDemo()
     ));
 }
