@@ -12,6 +12,7 @@ class DatepickerDemo extends StatefulWidget {
 class _DatepickerDemoState extends State<DatepickerDemo> {
 
   String date = '';
+  String time = '';
 
   void showCalender () async{
     DateTime? dt = await  showDatePicker(context: context, 
@@ -31,13 +32,24 @@ class _DatepickerDemoState extends State<DatepickerDemo> {
     }
   }
 
-  @override
+  void showTime() async {
+    TimeOfDay? td =  await showTimePicker(context: context, initialTime: TimeOfDay.now()
+    );
+    if(td != null){
+      time = '${td.hour}:${td.minute}';
+    }else {
+      setState(() {
+        time = 'Please select a time';
+      });
+    }
+  }
+    @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(child: Column(
         children: [
           Text(date),
-          FilledButton.icon(onPressed: showCalender, icon: Icon(Icons.calendar_today), label: Text('Selected')),
+          FilledButton.icon(onPressed: showTime, icon: Icon(Icons.access_time), label: Text('Selected')),
         ],
       ),
       ),
