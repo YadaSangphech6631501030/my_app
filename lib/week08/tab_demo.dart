@@ -16,11 +16,21 @@ class _TabDemoState extends State<TabDemo> {
       child: Scaffold(
         appBar: AppBar(
           title: Text('Tab demo'),
-          bottom: TabBar(tabs: [
-            Tab(icon: Icon(Icons.home), text: 'Home'),
-            Tab(icon: Icon(Icons.train), text: 'Train'),
-            Tab(icon: Icon(Icons.bike_scooter), text: 'Bike')
-          ]
+          // bottom: TabBar(tabs: [
+          //   Tab(icon: Icon(Icons.home), text: 'Home'),
+          //   Tab(icon: Icon(Icons.train), text: 'Train'),
+          //   Tab(icon: Icon(Icons.bike_scooter), text: 'Bike')
+          // ]
+          //     ),
+           ),
+           bottomNavigationBar: Container(
+            color: Colors.grey[300],
+            child:  TabBar(
+              tabs: [
+              Tab(icon: Icon(Icons.home), text: 'Home'),
+              Tab(icon: Icon(Icons.train), text: 'Train'),
+              Tab(icon: Icon(Icons.bike_scooter), text: 'Bike')
+           ]
               ),
            ),
            body: TabBarView(children: [
